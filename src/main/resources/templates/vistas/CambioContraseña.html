@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambio de Contraseña - TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script src="https://unpkg.com/lucide-icons"></script>
+</head>
+
+<body>
+    <div class="contenedor-principal">
+        <div class="tarjeta">
+            <a th:href="@{/logout}" class="btn-volver">
+                <i data-lucide="arrow-left"></i> Volver
+            </a>
+
+            <div class="encabezado-logo">
+                <div class="logo-icono-contenedor">
+                    <i data-lucide="check-square" class="logo-icono-svg"></i>
+                </div>
+                <h1 class="titulo-app">Cambio de Contraseña Obligatorio</h1>
+                <p>Por seguridad, debes cambiar tu contraseña predeterminada</p>
+            </div>
+
+            <div th:if="${error}" class="mensaje-error visible">
+                <span th:text="${error}">Error message</span>
+            </div>
+
+            <form th:action="@{/auth/force-change-password}" method="post" class="formulario-login">
+                <div class="grupo-form">
+                    <label for="newPassword">Nueva Contraseña</label>
+                    <div class="input-contenedor">
+                        <i data-lucide="lock" class="input-icono"></i>
+                        <input type="password" id="newPassword" name="newPassword" class="input-texto"
+                            placeholder="Ingresa tu nueva contraseña" required>
+                    </div>
+                </div>
+
+                <div class="grupo-form">
+                    <label for="confirmPassword">Confirmar Contraseña</label>
+                    <div class="input-contenedor">
+                        <i data-lucide="lock" class="input-icono"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="input-texto"
+                            placeholder="Confirma tu nueva contraseña" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primario">
+                    Cambiar Contraseña
+                </button>
+            </form>
+        </div>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

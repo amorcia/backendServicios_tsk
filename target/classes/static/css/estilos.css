@@ -1,0 +1,1403 @@
+/* ---
+Estilos Globales de TaskFlow
+--- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ---
+Variables CSS (Modo Claro y Oscuro)
+--- */
+:root {
+    --color-fondo: #F5F7FA;
+    --color-texto: #1E293B;
+    --color-tarjeta: #ffffff;
+    --color-borde: #E2E8F0;
+    --color-input-fondo: #F5F7FA;
+    --color-texto-secundario: #6B7280;
+    --color-primario: #2C6BED;
+    --color-primario-hover: #3D7FFF;
+    --color-primario-texto: #ffffff;
+    --color-secundario: #36C6A0;
+    --color-secundario-hover: #40e0b5;
+    --color-acento: #FF9F43;
+    --color-acento-hover: #ffaf60;
+    --color-error: #E74C3C;
+    --degradado-fondo: linear-gradient(135deg, rgba(44, 107, 237, 0.05), #FFFFFF, rgba(255, 159, 67, 0.05));
+    --sombra-tarjeta: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --sombra-tarjeta-grande: 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+    --color-fondo: #0F1419;
+    --color-texto: #E5E7EB;
+    --color-tarjeta: #1F2937;
+    --color-borde: #374151;
+    --color-input-fondo: #1F2937;
+    --color-texto-secundario: #9CA3AF;
+    --color-primario: #3D7FFF;
+    --color-primario-hover: #5B95FF;
+    --color-primario-texto: #ffffff;
+    --color-secundario: #10B981;
+    --color-secundario-hover: #13d692;
+    --color-acento: #FF9F43;
+    --color-acento-hover: #ffaf60;
+    --color-error: #EF4444;
+    --degradado-fondo: linear-gradient(135deg, rgba(61, 127, 255, 0.1), #0F1419, rgba(255, 159, 67, 0.1));
+    --sombra-tarjeta: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --sombra-tarjeta-grande: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ---
+Estilos Base
+--- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---
+Contenedor Principal (Login, Welcome, etc.)
+--- */
+.contenedor-principal {
+    min-height: 100vh;
+    background-image: var(--degradado-fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    position: relative;
+    flex-direction: column;
+    /* Asegura el flujo vertical */
+}
+
+/* ---
+Tarjeta Principal (Formularios y Menús)
+--- */
+.tarjeta {
+    background-color: var(--color-tarjeta);
+    border-radius: 1.5rem;
+    /* 2xl */
+    box-shadow: var(--sombra-tarjeta-grande);
+    border: 1px solid var(--color-borde);
+    padding: 2.5rem;
+    /* p-10 */
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .tarjeta {
+        max-width: 28rem;
+        /* max-w-md para login */
+        padding: 3rem;
+    }
+
+    .tarjeta-bienvenida {
+        max-width: 56rem;
+        /* max-w-4xl para welcome */
+    }
+
+    .tarjeta-gestion {
+        max-width: 64rem;
+        /* max-w-6xl para gestion */
+        gap: 0.75rem;
+    }
+
+    .btn-icono {
+        background-color: transparent;
+        border: none;
+        color: var(--color-texto-secundario);
+        cursor: pointer;
+        width: 2.25rem;
+        /* w-9 */
+        height: 2.25rem;
+        /* h-9 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+    }
+
+    .btn-icono:hover {
+        background-color: var(--color-input-fondo);
+        color: var(--color-texto);
+    }
+
+    .btn-icono svg {
+        width: 1.25rem;
+        /* w-5 */
+        height: 1.25rem;
+        /* h-5 */
+    }
+
+    .btn-volver {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: transparent;
+        border: none;
+        color: var(--color-texto);
+        cursor: pointer;
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-volver:hover {
+        background-color: var(--color-input-fondo);
+    }
+
+    .btn-volver svg {
+        width: 1rem;
+        /* w-4 */
+        height: 1rem;
+        /* h-4 */
+    }
+
+    /* ---
+Encabezado de Logo (Login y Welcome)
+--- */
+    .encabezado-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 2rem;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .encabezado-logo:hover {
+        opacity: 0.8;
+    }
+
+    .logo-icono-contenedor {
+        width: 4rem;
+        /* w-16 */
+        height: 4rem;
+        /* h-16 */
+        background-color: var(--color-primario);
+        border-radius: 0.75rem;
+        /* rounded-xl */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .logo-icono-contenedor.grande {
+        width: 3rem;
+        /* w-12 */
+        height: 3rem;
+        /* h-12 */
+    }
+
+    .logo-icono-svg {
+        width: 2rem;
+        /* w-8 */
+        height: 2rem;
+        /* h-8 */
+        color: var(--color-primario-texto);
+    }
+
+    .logo-icono-svg.grande {
+        width: 1.75rem;
+        /* w-7 */
+        height: 1.75rem;
+        /* h-7 */
+    }
+
+    .encabezado-logo h1 {
+        font-size: 1.75rem;
+        /* 28px */
+        font-weight: 600;
+        color: var(--color-texto);
+        margin: 0;
+    }
+
+    .encabezado-logo .titulo-app {
+        font-size: 1.5rem;
+        /* 24px */
+        font-weight: 600;
+    }
+
+    .encabezado-logo p {
+        font-size: 0.95rem;
+        /* 15px */
+        color: var(--color-texto-secundario);
+        margin-top: 0.25rem;
+    }
+
+    /* ---
+Botones (Principal, Secundario, Google)
+--- */
+    .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        height: 2.75rem;
+        /* h-11 */
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        border: 1px solid transparent;
+    }
+
+    .btn-primario {
+        background-color: var(--color-primario);
+        color: var(--color-primario-texto);
+        border-color: var(--color-primario);
+    }
+
+    .btn-primario:hover {
+        background-color: var(--color-primario-hover);
+    }
+
+    .btn-secundario {
+        background-color: var(--color-secundario);
+        color: var(--color-primario-texto);
+        border-color: var(--color-secundario);
+    }
+
+    .btn-secundario:hover {
+        background-color: var(--color-secundario-hover);
+    }
+
+    .btn-outline {
+        background-color: var(--color-tarjeta);
+        color: var(--color-texto);
+        border-color: var(--color-borde);
+    }
+
+    .btn-outline:hover {
+        background-color: var(--color-input-fondo);
+    }
+
+    .btn-peligro {
+        background-color: var(--color-error);
+        color: var(--color-primario-texto);
+        border-color: var(--color-error);
+    }
+
+    .btn-peligro:hover {
+        opacity: 0.9;
+    }
+
+    .btn-neutral {
+        background-color: var(--color-input-fondo);
+        color: var(--color-texto);
+        border-color: var(--color-borde);
+    }
+
+    .btn-neutral:hover {
+        background-color: var(--color-borde);
+    }
+
+    .btn.deshabilitado {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* ---
+Formularios (Inputs, Labels, etc.)
+--- */
+    .formulario-login {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .grupo-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .grupo-form label {
+        font-size: 0.9rem;
+        /* 14px */
+        font-weight: 500;
+    }
+
+    .input-contenedor {
+        position: relative;
+    }
+
+    .input-icono {
+        position: absolute;
+        left: 0.75rem;
+        /* left-3 */
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1rem;
+        /* w-4 */
+        height: 1rem;
+        /* h-4 */
+        color: var(--color-texto-secundario);
+    }
+
+    .input-texto {
+        width: 100%;
+        height: 2.75rem;
+        /* h-11 */
+        padding-left: 2.5rem;
+        /* pl-10 */
+        padding-right: 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-borde);
+        background-color: var(--color-input-fondo);
+        color: var(--color-texto);
+    }
+
+    .input-texto:focus {
+        outline: none;
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 2px rgba(44, 107, 237, 0.4);
+    }
+
+    .opciones-extra {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+        /* 14px */
+    }
+
+    .opciones-extra label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+    }
+
+    .enlace-olvidar {
+        color: var(--color-primario);
+        text-decoration: none;
+    }
+
+    .enlace-olvidar:hover {
+        text-decoration: underline;
+    }
+
+    /* ---
+Separador (o continúa con...)
+--- */
+    .separador {
+        position: relative;
+        text-align: center;
+        margin: 1.5rem 0;
+        /* mb-6 */
+    }
+
+    .separador hr {
+        border: 0;
+        border-top: 1px solid var(--color-borde);
+    }
+
+    .separador span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: var(--color-tarjeta);
+        padding: 0 0.5rem;
+        font-size: 0.8rem;
+        /* 13px */
+        color: var(--color-texto-secundario);
+    }
+
+    /* ---
+Inputs de Código de Verificación
+--- */
+    .grupo-codigo-verificacion {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+    }
+
+    .input-codigo {
+        width: 3.5rem;
+        /* w-14 */
+        height: 3.5rem;
+        /* h-14 */
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-borde);
+        background-color: var(--color-input-fondo);
+        color: var(--color-texto);
+    }
+
+    .input-codigo:focus {
+        outline: none;
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 2px rgba(44, 107, 237, 0.4);
+    }
+
+    /* ---
+Mensaje de Error
+--- */
+    .mensaje-error {
+        color: var(--color-error);
+        background-color: rgba(231, 76, 60, 0.1);
+        border: 1px solid rgba(231, 76, 60, 0.2);
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        text-align: center;
+        display: none;
+        /* Oculto por defecto */
+    }
+
+    #btn-mis-proyectos .tarjeta-opcion-icono {
+        /* Fondo del icono con degradado azul claro */
+        background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    }
+
+    #btn-mis-proyectos .tarjeta-opcion-icono svg {
+        color: #4A90E2;
+        /* Azul fuerte para el ícono */
+    }
+
+    /* Crear Proyecto (Verde/Cian) - Match imagen */
+    #btn-crear-proyecto .tarjeta-opcion-icono {
+        /* Fondo del icono con degradado verde claro */
+        background: linear-gradient(135deg, #98fb98 0%, #d5f6d5 100%);
+    }
+
+    #btn-crear-proyecto .tarjeta-opcion-icono svg {
+        color: #36C6A0;
+        /* Verde fuerte para el ícono */
+    }
+
+    /* Gestionar Usuarios (Naranja/Melocotón) - Match imagen */
+    #btn-gestion-usuarios .tarjeta-opcion-icono {
+        /* Fondo del icono con degradado naranja claro */
+        background: linear-gradient(135deg, #F8B490 0%, #FFD700 100%);
+    }
+
+    #btn-gestion-usuarios .tarjeta-opcion-icono svg {
+        color: #FF9F43;
+        /* Naranja fuerte para el ícono */
+    }
+
+    /* --- Hover de Tarjetas de Opción (Ya existían en tu CSS) --- */
+    /* Mis Proyectos (Primario) */
+    #btn-mis-proyectos {
+        border-color: rgba(44, 107, 237, 0.2);
+    }
+
+    #btn-mis-proyectos:hover {
+        background: linear-gradient(135deg, var(--color-primario), var(--color-primario-hover));
+        border-color: var(--color-primario);
+    }
+
+    #btn-mis-proyectos .tarjeta-opcion-icono {
+        color: var(--color-primario);
+    }
+
+    #btn-mis-proyectos:hover .tarjeta-opcion-icono {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    #btn-mis-proyectos:hover h3,
+    #btn-mis-proyectos:hover p {
+        color: white;
+    }
+
+    /* Crear Proyecto (Secundario) */
+    #btn-crear-proyecto {
+        border-color: rgba(54, 198, 160, 0.2);
+    }
+
+    #btn-crear-proyecto:hover {
+        background: linear-gradient(135deg, var(--color-secundario), var(--color-secundario-hover));
+        border-color: var(--color-secundario);
+    }
+
+    #btn-crear-proyecto .tarjeta-opcion-icono {
+        color: var(--color-secundario);
+    }
+
+    #btn-crear-proyecto:hover .tarjeta-opcion-icono {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    #btn-crear-proyecto:hover h3,
+    #btn-crear-proyecto:hover p {
+        color: white;
+    }
+
+    /* Gestionar Usuarios (Acento) */
+    #btn-gestion-usuarios {
+        border-color: rgba(255, 159, 67, 0.2);
+    }
+
+    #btn-gestion-usuarios:hover {
+        background: linear-gradient(135deg, var(--color-acento), var(--color-acento-hover));
+        border-color: var(--color-acento);
+    }
+
+    #btn-gestion-usuarios .tarjeta-opcion-icono {
+        color: var(--color-acento);
+    }
+
+    #btn-gestion-usuarios:hover .tarjeta-opcion-icono {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    #btn-gestion-usuarios:hover h3,
+    #btn-gestion-usuarios:hover p {
+        color: white;
+    }
+
+    .pie-pagina-ayuda {
+        text-align: center;
+        font-size: 0.9rem;
+        /* 14px */
+        color: var(--color-texto-secundario);
+        margin-top: 2rem;
+    }
+
+    .pie-pagina-ayuda a {
+        color: var(--color-primario);
+        text-decoration: none;
+    }
+
+    .pie-pagina-ayuda a:hover {
+        text-decoration: underline;
+    }
+
+    /* ---
+Avatar y Menú Desplegable
+--- */
+    .avatar-contenedor {
+        position: relative;
+        cursor: pointer;
+    }
+
+    .avatar-imagen {
+        width: 2.25rem;
+        /* w-9 */
+        height: 2.25rem;
+        /* h-9 */
+        border-radius: 50%;
+        border: 2px solid var(--color-borde);
+    }
+
+    .avatar-imagen:hover {
+        opacity: 0.8;
+    }
+
+    .menu-desplegable {
+        display: none;
+        /* Oculto por defecto */
+        position: absolute;
+        right: 0;
+        top: 3rem;
+        background-color: var(--color-tarjeta);
+        border: 1px solid var(--color-borde);
+        border-radius: 0.75rem;
+        box-shadow: var(--sombra-tarjeta);
+        width: 14rem;
+        /* w-56 */
+        z-index: 50;
+        padding: 0.5rem;
+    }
+
+    .menu-desplegable.visible {
+        display: block;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: left;
+        color: var(--color-texto);
+    }
+
+    .menu-item svg {
+        width: 1rem;
+        /* w-4 */
+        height: 1rem;
+        /* h-4 */
+        color: var(--color-texto-secundario);
+    }
+
+    .menu-item:hover {
+        background-color: var(--color-input-fondo);
+    }
+
+    .menu-item.destructivo {
+        color: var(--color-error);
+    }
+
+    .menu-item.destructivo svg {
+        color: var(--color-error);
+    }
+
+    .menu-item.destructivo:hover {
+        background-color: rgba(231, 76, 60, 0.1);
+    }
+
+    .menu-desplegable hr {
+        border: 0;
+        border-top: 1px solid var(--color-borde);
+        margin: 0.5rem 0;
+    }
+
+    /* ---
+Modales (Asistente y Gestión)
+--- */
+    .modal-superposicion {
+        display: none;
+        /* Oculto por defecto */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .modal-superposicion.visible {
+        display: flex;
+    }
+
+    .modal-contenido {
+        background-color: var(--color-tarjeta);
+        border-radius: 1.5rem;
+        box-shadow: var(--sombra-tarjeta-grande);
+        border: 1px solid var(--color-borde);
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 32rem;
+        /* max-w-lg */
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .btn-cerrar-modal {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        color: var(--color-texto-secundario);
+        cursor: pointer;
+        border-radius: 50%;
+        width: 2rem;
+        height: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-cerrar-modal:hover {
+        background-color: var(--color-input-fondo);
+    }
+
+    .btn-cerrar-modal svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    /* ---
+Estilos del Asistente (Modal de Creación)
+--- */
+    .encabezado-asistente {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .encabezado-asistente h2 {
+        font-size: 1.75rem;
+        /* 28px */
+        font-weight: 600;
+        color: var(--color-texto);
+        margin: 0 0 0.5rem 0;
+    }
+
+    .encabezado-asistente p {
+        font-size: 1rem;
+        color: var(--color-texto-secundario);
+    }
+
+    .barra-progreso {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    /* La línea de fondo */
+    .barra-progreso::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-borde);
+        transform: translateY(-50%);
+        z-index: 1;
+    }
+
+    .paso-progreso {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        z-index: 2;
+        background-color: var(--color-tarjeta);
+        padding: 0 0.5rem;
+    }
+
+    .circulo-paso {
+        width: 2.5rem;
+        /* w-10 */
+        height: 2.5rem;
+        /* h-10 */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        border: 2px solid var(--color-borde);
+        background-color: var(--color-tarjeta);
+        color: var(--color-texto-secundario);
+    }
+
+    .paso-progreso span {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--color-texto-secundario);
+    }
+
+    /* Estado activo y completado */
+    .paso-progreso.activo .circulo-paso {
+        border-color: var(--color-primario);
+        background-color: var(--color-primario);
+        color: var(--color-primario-texto);
+    }
+
+    .paso-progreso.activo span {
+        color: var(--color-primario);
+    }
+
+    .paso-progreso.completado .circulo-paso {
+        border-color: var(--color-secundario);
+        background-color: var(--color-secundario);
+        color: var(--color-primario-texto);
+    }
+
+    .paso-progreso.completado span {
+        color: var(--color-secundario);
+    }
+
+    .paso-asistente {
+        display: none;
+        /* Oculto por defecto */
+    }
+
+    .paso-asistente.activo {
+        display: block;
+    }
+
+    .grid-opciones-asistente {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .tarjeta-opcion-asistente {
+        border: 2px solid var(--color-borde);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .tarjeta-opcion-asistente:hover {
+        border-color: var(--color-primario);
+    }
+
+    .tarjeta-opcion-asistente.seleccionado {
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 2px rgba(44, 107, 237, 0.4);
+        background-color: var(--color-input-fondo);
+    }
+
+    .tarjeta-opcion-asistente svg {
+        width: 2.5rem;
+        height: 2.5rem;
+        color: var(--color-primario);
+        margin-bottom: 0.75rem;
+    }
+
+    .tarjeta-opcion-asistente h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .tarjeta-opcion-asistente p {
+        font-size: 0.85rem;
+        color: var(--color-texto-secundario);
+    }
+
+    .botones-navegacion {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+    }
+
+    /* ---
+Gestión de Usuarios (GestionUsu.html)
+--- */
+    .encabezado-gestion {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .encabezado-gestion h1 {
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    .tabla-gestion {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .tabla-gestion th,
+    .tabla-gestion td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--color-borde);
+    }
+
+    .tabla-gestion th {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--color-texto-secundario);
+        text-transform: uppercase;
+    }
+
+    .tabla-gestion tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tabla-gestion tbody tr:hover {
+        background-color: var(--color-input-fondo);
+    }
+
+    .perfil-usuario-tabla {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .avatar-tabla {
+        width: 2.5rem;
+        /* w-10 */
+        height: 2.5rem;
+        /* h-10 */
+        border-radius: 50%;
+    }
+
+    .info-usuario-tabla {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-usuario-tabla .nombre {
+        font-weight: 600;
+        color: var(--color-texto);
+    }
+
+    .info-usuario-tabla .email {
+        font-size: 0.9rem;
+        color: var(--color-texto-secundario);
+    }
+
+    .tag-rol {
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        background-color: var(--color-input-fondo);
+        border: 1px solid var(--color-borde);
+    }
+
+    /* Colores de Roles (ejemplo) */
+    .tag-rol.admin {
+        background-color: rgba(44, 107, 237, 0.1);
+        border-color: rgba(44, 107, 237, 0.2);
+        color: var(--color-primario);
+    }
+
+    .tag-rol.miembro {
+        background-color: rgba(107, 114, 128, 0.1);
+        border-color: rgba(107, 114, 128, 0.2);
+        color: var(--color-texto-secundario);
+    }
+
+    .tag-estado {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .tag-estado .punto {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+    }
+
+    .tag-estado.activo .punto {
+        background-color: var(--color-secundario);
+    }
+
+    .tag-estado.inactivo .punto {
+        background-color: var(--color-error);
+    }
+
+    .acciones-tabla .btn-icono {
+        color: var(--color-texto-secundario);
+    }
+
+    .acciones-tabla .btn-icono.eliminar:hover {
+        color: var(--color-error);
+        background-color: rgba(231, 76, 60, 0.1);
+    }
+
+    .acciones-tabla .btn-icono.editar:hover {
+        color: var(--color-primario);
+        background-color: rgba(44, 107, 237, 0.1);
+    }
+
+    /* Modal de Confirmación de Eliminación */
+    .modal-confirmacion {
+        text-align: center;
+    }
+
+    .icono-modal-confirmacion {
+        width: 3rem;
+        /* w-12 */
+        height: 3rem;
+        /* h-12 */
+        border-radius: 50%;
+        background-color: rgba(231, 76, 60, 0.1);
+        color: var(--color-error);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .icono-modal-confirmacion svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .modal-confirmacion h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .modal-confirmacion p {
+        color: var(--color-texto-secundario);
+        margin-bottom: 1.5rem;
+    }
+
+    .botones-confirmacion {
+        display: flex;
+        gap: 1rem;
+    }
+
+    /* Modal de Añadir/Editar Usuario */
+    .modal-gestion-usuario h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .form-gestion-usuario {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    /* Para que los inputs no tengan icono y usen todo el espacio */
+    .form-gestion-usuario .input-texto,
+    .form-gestion-usuario .select-rol {
+        padding-left: 0.75rem;
+    }
+
+    .select-rol {
+        width: 100%;
+        height: 2.75rem;
+        /* h-11 */
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-borde);
+        background-color: var(--color-input-fondo);
+        color: var(--color-texto);
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.5rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+    }
+
+    /* Checkbox bonito */
+    .grupo-form-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .input-checkbox {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--color-borde);
+        background-color: var(--color-input-fondo);
+    }
+
+    .input-checkbox:checked {
+        background-color: var(--color-primario);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--color-texto-secundario);
+        text-transform: uppercase;
+    }
+
+    .tabla-gestion tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .tabla-gestion tbody tr:hover {
+        background-color: var(--color-input-fondo);
+    }
+
+    .perfil-usuario-tabla {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .avatar-tabla {
+        width: 2.5rem;
+        /* w-10 */
+        height: 2.5rem;
+        /* h-10 */
+        border-radius: 50%;
+    }
+
+    .info-usuario-tabla {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-usuario-tabla .nombre {
+        font-weight: 600;
+        color: var(--color-texto);
+    }
+
+    .info-usuario-tabla .email {
+        font-size: 0.9rem;
+        color: var(--color-texto-secundario);
+    }
+
+    .tag-rol {
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        background-color: var(--color-input-fondo);
+        border: 1px solid var(--color-borde);
+    }
+
+    /* Colores de Roles (ejemplo) */
+    .tag-rol.admin {
+        background-color: rgba(44, 107, 237, 0.1);
+        border-color: rgba(44, 107, 237, 0.2);
+        color: var(--color-primario);
+    }
+
+    .tag-rol.miembro {
+        background-color: rgba(107, 114, 128, 0.1);
+        border-color: rgba(107, 114, 128, 0.2);
+        color: var(--color-texto-secundario);
+    }
+
+    .tag-estado {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .tag-estado .punto {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+    }
+
+    .tag-estado.activo .punto {
+        background-color: var(--color-secundario);
+    }
+
+    .tag-estado.inactivo .punto {
+        background-color: var(--color-error);
+    }
+
+    .acciones-tabla .btn-icono {
+        color: var(--color-texto-secundario);
+    }
+
+    .acciones-tabla .btn-icono.eliminar:hover {
+        color: var(--color-error);
+        background-color: rgba(231, 76, 60, 0.1);
+    }
+
+    .acciones-tabla .btn-icono.editar:hover {
+        color: var(--color-primario);
+        background-color: rgba(44, 107, 237, 0.1);
+    }
+
+    /* Modal de Confirmación de Eliminación */
+    .modal-confirmacion {
+        text-align: center;
+    }
+
+    .icono-modal-confirmacion {
+        width: 3rem;
+        /* w-12 */
+        height: 3rem;
+        /* h-12 */
+        border-radius: 50%;
+        background-color: rgba(231, 76, 60, 0.1);
+        color: var(--color-error);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .icono-modal-confirmacion svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .modal-confirmacion h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .modal-confirmacion p {
+        color: var(--color-texto-secundario);
+        margin-bottom: 1.5rem;
+    }
+
+    .botones-confirmacion {
+        display: flex;
+        gap: 1rem;
+    }
+
+    /* Modal de Añadir/Editar Usuario */
+    .modal-gestion-usuario h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .form-gestion-usuario {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    /* Para que los inputs no tengan icono y usen todo el espacio */
+    .form-gestion-usuario .input-texto,
+    .form-gestion-usuario .select-rol {
+        padding-left: 0.75rem;
+    }
+
+    .select-rol {
+        width: 100%;
+        height: 2.75rem;
+        /* h-11 */
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-borde);
+        background-color: var(--color-input-fondo);
+        color: var(--color-texto);
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.5rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+    }
+
+    /* Checkbox bonito */
+    .grupo-form-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .input-checkbox {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--color-borde);
+        background-color: var(--color-input-fondo);
+    }
+
+    .input-checkbox:checked {
+        background-color: var(--color-primario);
+        border-color: var(--color-primario);
+    }
+
+    .grupo-form-checkbox label {
+        margin-bottom: 0;
+    }
+}
+
+.encabezado-superior {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 100;
+    width: auto;
+}
+
+.grupo-botones-derecha {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Grid de opciones del menú principal */
+.grid-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Tarjetas de opción cuadradas */
+.tarjeta-opcion {
+    background-color: var(--color-tarjeta);
+    border: 2px solid var(--color-borde);
+    border-radius: 1rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tarjeta-opcion-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tarjeta-opcion-icono {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta-opcion-icono svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.tarjeta-opcion h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    margin: 0;
+}
+
+.tarjeta-opcion p {
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+    margin: 0;
+}
+
+/* Títulos del menú principal */
+.titulo-principal {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    margin: 0 0 0.5rem 0;
+    text-align: center;
+}
+
+.subtitulo-principal {
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+    margin: 0;
+    text-align: center;
+}
